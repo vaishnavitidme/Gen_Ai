@@ -1,0 +1,176 @@
+{
+  "name": "Book",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Book title"
+    },
+    "author": {
+      "type": "string",
+      "description": "Author or authors"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Engineering",
+        "Computer Science",
+        "Artificial Intelligence",
+        "Programming",
+        "Mathematics",
+        "Business",
+        "Competitive Exams",
+        "Fiction and Novels"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "pink",
+        "green",
+        "yellow",
+        "orange",
+        "red",
+        "gray"
+      ],
+      "description": "Shelf category"
+    },
+    "book_type": {
+      "type": "string",
+      "enum": [
+        "new",
+        "used"
+      ],
+      "enumColors": [
+        "blue",
+        "orange"
+      ],
+      "default": "new",
+      "description": "New copy or second-hand listing"
+    },
+    "price": {
+      "type": "number",
+      "description": "Selling price in INR"
+    },
+    "original_price": {
+      "type": "number",
+      "description": "MRP or the price paid when the book was new"
+    },
+    "condition": {
+      "type": "string",
+      "enum": [
+        "Like New",
+        "Good",
+        "Acceptable"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "gray"
+      ],
+      "description": "Condition of a second-hand copy"
+    },
+    "description": {
+      "type": "string",
+      "description": "What the book covers, or the condition notes for a used copy"
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "edition": {
+      "type": "string"
+    },
+    "cover_url": {
+      "type": "string",
+      "description": "Optional uploaded cover image"
+    },
+    "stock": {
+      "type": "number",
+      "default": 1,
+      "description": "Copies available"
+    },
+    "degree": {
+      "type": "string"
+    },
+    "branch": {
+      "type": "string"
+    },
+    "semester": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Course subject this title serves"
+    },
+    "level": {
+      "type": "string",
+      "enum": [
+        "Beginner",
+        "Intermediate",
+        "Advanced"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ]
+    },
+    "seller_name": {
+      "type": "string"
+    },
+    "seller_email": {
+      "type": "string"
+    },
+    "seller_phone": {
+      "type": "string"
+    },
+    "listing_status": {
+      "type": "string",
+      "enum": [
+        "approved",
+        "pending",
+        "rejected"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ],
+      "default": "approved",
+      "description": "Used listings need admin approval before they are public"
+    },
+    "review_note": {
+      "type": "string",
+      "description": "Admin note explaining a rejection"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "title",
+    "author",
+    "category",
+    "book_type",
+    "price",
+    "stock"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

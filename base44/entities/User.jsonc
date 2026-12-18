@@ -1,0 +1,42 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "role": {
+      "type": "string",
+      "description": "The role of the user in the app",
+      "enum": [
+        "admin",
+        "user"
+      ]
+    },
+    "display_name": {
+      "type": "string",
+      "description": "Full name the member signs up with"
+    },
+    "avatar_url": {
+      "type": "string",
+      "description": "Profile picture URL"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Contact number used to prefill checkout"
+    },
+    "account_status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "disabled"
+      ],
+      "enumColors": [
+        "green",
+        "red"
+      ],
+      "default": "active",
+      "description": "Admins can deactivate an account to block access"
+    }
+  },
+  "required": [
+    "role"
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "name": "LibraryBook",
+  "type": "object",
+  "properties": {
+    "book_key": {
+      "type": "string",
+      "description": "Stable source key, e.g. ol:OL45804W or gb:zyTCAlFPjgYC"
+    },
+    "title": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "published_date": {
+      "type": "string"
+    },
+    "edition": {
+      "type": "string"
+    },
+    "isbn_10": {
+      "type": "string"
+    },
+    "isbn_13": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "pages": {
+      "type": "number"
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cover_url": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "description": "Where the verified record came from: Open Library or Google Books"
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "want_to_read",
+        "reading",
+        "finished"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "green"
+      ],
+      "default": "want_to_read"
+    },
+    "progress": {
+      "type": "number",
+      "default": 0,
+      "description": "Reading progress percentage from 0 to 100"
+    },
+    "favourite": {
+      "type": "boolean",
+      "default": false
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "page": {
+            "type": "string"
+          },
+          "created_date": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "last_opened": {
+      "type": "string",
+      "description": "Last time the reader opened this book"
+    }
+  },
+  "required": [
+    "book_key",
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
